@@ -76,6 +76,8 @@ If you have problems getting this to work correctly, you can contact me at my Di
 
 If you have any questions, comments or additions be sure to add an issue and bring them up on my Discord Server.  If you feel there is an issue with the repo, please feel free to fork it and offer suggestions and / or put an issue in and contact me on Discord.
 
+[Grok](https://grok.com) helped with the Sabaoth release (v2026.12.14): the Debian 12 base image, the TDMGR install, and the publish workflow.
+
 ### Contact Links:
 
 * [Discord WhatAreWeFixingToday](https://discord.gg/Uhmhu3B)
