@@ -4,6 +4,12 @@ jobs:
   build-image:
     runs-on: ubuntu-latest
     steps:
-      - name: Build Docker Image
-        uses: actions/checkout@v2
-      - run: docker build . -t latest
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Build Docker image
+        run: docker build -t tdmdock:test .
+
+      - name: Confirm Firefox and tdmgr
+        run: |
+          docker run --rm --entrypoint /bin/sh tdmdock:test -c 'firefox-esr --version && python3 -c "from PyQt5 import QtCore; import tdmgr; print(QtCore.PYQT_VERSION_STR)" && test -x /usr/local/bin/tdmgr && test -e /usr/lib/x86_64-linux-gnu/libxcb-util.so.1'
