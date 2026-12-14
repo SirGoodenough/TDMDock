@@ -24,9 +24,11 @@ RUN add-pkg \
         libglib2.0-0
 
 # Debian 12 marks the system Python as externally managed (PEP 668).
+# requirements.txt is the manifest Dependabot uses for tdmgr updates.
+COPY requirements.txt /tmp/requirements.txt
 ENV PIP_BREAK_SYSTEM_PACKAGES=1
 RUN python3 -m pip install --no-cache-dir --upgrade pip \
- && python3 -m pip install --no-cache-dir 'tdmgr==2024.9.3' \
+ && python3 -m pip install --no-cache-dir -r /tmp/requirements.txt \
  && plugin="$(find /usr/local/lib -name libqxcb.so)" \
  && ldd "$plugin" > /tmp/qxcb.ldd \
  && ! grep -q 'not found' /tmp/qxcb.ldd
