@@ -1,4 +1,4 @@
-FROM jlesage/baseimage-gui:debian-12-v4.15.3
+FROM jlesage/baseimage-gui:debian-12-v4.15.4
 
 # Debian 12 ships libxcb-util.so.1 in libxcb-util1. The old symlink from
 # libxcb-util.so.0.0.0 was a Debian 10 workaround and the source file is gone.
